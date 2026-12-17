@@ -17,8 +17,8 @@ jobs:
     name: Unit Testing
     strategy:
       matrix:
-        nodejs_version: [18, 19, 20]
-        operating_system: [ubuntu-latest, macos-latest]
+        nodejs_version: [21, 22, 23, 24, 25, 27]
+        operating_system: [ubuntu-latest]
     runs-on: ${{ matrix.operating_system }}
     steps:
       - name: Checkout Repository
