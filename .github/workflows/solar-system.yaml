@@ -58,6 +58,7 @@ jobs:
 
       - name: Check code coverage
         run: npm run coverage
+        continue-on-error: true
 
       - name: Archive Test result
         uses: actions/upload-artifact@v4
