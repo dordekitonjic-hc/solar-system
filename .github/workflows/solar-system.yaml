@@ -153,6 +153,7 @@ jobs:
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/solar-system:${{ github.sha }}
 
   dev-deploy:
+    if: contains(github.ref, 'feature/*')
     needs: docker
     runs-on: ubuntu-latest
     environment:
@@ -230,6 +231,7 @@ jobs:
           curl https://$URL/live -s -k | jq -r .status | grep -i live
 
   prod-deploy:
+    if: github.ref == 'refs/heads/main'
     needs: dev-integration-testing
     runs-on: ubuntu-latest
     environment:
@@ -294,6 +296,7 @@ jobs:
           echo "APP_INGRESS_HOST=$(kubectl -n {{ vars.NAMESPACE }} get ingress -o jsonpath="{.items[0].spec.tls[0].hosts[0]}")" >> "$GITHUB_OUTPUT"
 
   prod-integration-testing:
+    if: github.ref == 'refs/heads/main'
     name: Prod Integration Testing
     needs: prod-deploy
     runs-on: ubuntu-latest
