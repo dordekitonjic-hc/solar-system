@@ -171,6 +171,8 @@ jobs:
           kubeconfig: ${{ secrets.KUBECONFIG }}
 
       - name: Fetch Kubernetes Cluster Details
+        #Temporary
+        continue-on-error: true
         run: |
           kubectl version
           echo ----------------------------------------------
