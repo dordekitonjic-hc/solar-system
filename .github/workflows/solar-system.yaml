@@ -162,8 +162,14 @@ jobs:
       - name: Install kubectl CLI
         uses: azure/setup-kubectl@v4
 
+      - name: Setting Kube Config
+        uses: azure/k8s-set-context@v5
+        with:
+          method: kubeconfig
+          kubeconfig: ${{ secrets.KUBECONFIG }}
+
       - name: Fetch Kubernetes Cluster Details
         run: |
-          kubect version --short
+          kubectl version --short
           echo ----------------------------------------------
           kubectl get nodes
