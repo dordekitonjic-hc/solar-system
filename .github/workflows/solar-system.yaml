@@ -19,7 +19,19 @@ jobs:
       matrix:
         nodejs_version: [20, 21, 22, 23, 24, 25]
         operating_system: [ubuntu-latest]
+
     runs-on: ${{ matrix.operating_system }}
+
+    services:
+      mongo-db:
+        image: siddharth67/mongo-db:non-prod
+        ports:
+          - 27017:27017
+    env:
+      MONGO_URI: "mongodb+srv://localhost:27017/superData"
+      MONGO_USERNAME: non-prod-user
+      MONGO_PASSWORD: non-prod-password
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
